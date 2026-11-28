@@ -66,7 +66,6 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/207ACD8D-AB24-4641-8793-4B78297EE72C.jpg?v=1784662643",
     "sizes": [
-      "S",
       "M"
     ]
   },
@@ -1000,16 +999,6 @@
       "L"
     ]
   },
-  "10414951924034": {
-    "title": "SOCAL BEACH PINK",
-    "handle": "socal-beach-pink",
-    "price": 164.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/DEA60B08-B1C5-4AAF-87FB-C9BB65B2BBA1.jpg?v=1784157596",
-    "sizes": [
-      "XL"
-    ]
-  },
   "10414955626818": {
     "title": "TKVBC COWBOY",
     "handle": "tkvbc-cowboy",
@@ -1120,16 +1109,6 @@
       "M"
     ]
   },
-  "10420155220290": {
-    "title": "TEAM'SOTA V1",
-    "handle": "teamsota-v1",
-    "price": 89.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/5FB970DA-9027-4098-BF4D-DBC8825097F3.jpg?v=1784157740",
-    "sizes": [
-      "L"
-    ]
-  },
   "10423451320642": {
     "title": "FUDS '24",
     "handle": "fuds-24",
@@ -1207,16 +1186,6 @@
     "price": 134.99,
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/40E09B32-2806-4DBB-899C-B9302F4BF9BF.jpg?v=1784832646",
-    "sizes": [
-      "L"
-    ]
-  },
-  "10423463444802": {
-    "title": "MVVB RED",
-    "handle": "mvvb-red",
-    "price": 49.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/739CCCC7-D809-4632-A835-26030C862D64.jpg?v=1784832670",
     "sizes": [
       "L"
     ]
@@ -2200,17 +2169,6 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/9890962E-E993-4782-9804-33AC4C96C773.jpg?v=1784327483",
     "sizes": [
       "S",
-      "L"
-    ]
-  },
-  "9088315261250": {
-    "title": "SUELUONGS",
-    "handle": "lunar-dragons-1",
-    "price": 239.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/0DAD7731-8DB0-45DB-8EBE-42CABDAC56B4.jpg?v=1787375711",
-    "sizes": [
-      "M",
       "L"
     ]
   },
