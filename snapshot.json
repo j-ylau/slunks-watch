@@ -1350,7 +1350,7 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/6722C9B9-4F10-4CCE-A2AE-EF6BAC2DEC9F.jpg?v=1786411421",
     "sizes": [
-      "L"
+      "S"
     ]
   },
   "10470772965698": {
@@ -1627,7 +1627,7 @@
   "15557305336130": {
     "title": "I <3 BOOBIES FIRE",
     "handle": "i-3-boobies-fire",
-    "price": 149.99,
+    "price": 139.99,
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/20126.png?v=1795301753",
     "sizes": [
@@ -1648,6 +1648,26 @@
       "M",
       "L",
       "XL"
+    ]
+  },
+  "15591335625026": {
+    "title": "LAKAS BLUE",
+    "handle": "lakas-white",
+    "price": 129.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_5762-Photoroom.png?v=1796269546",
+    "sizes": [
+      "M"
+    ]
+  },
+  "15591338541378": {
+    "title": "LAKAS WHITE",
+    "handle": "lakas-white-1",
+    "price": 129.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_5763-Photoroom.png?v=1796269516",
+    "sizes": [
+      "M"
     ]
   },
   "8152087396674": {
@@ -2145,6 +2165,16 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/1A740BA0-BA27-4078-A289-A0876C2BE63B.jpg?v=1790817324",
     "sizes": [
       "L"
+    ]
+  },
+  "9178734920002": {
+    "title": "HVA NASA",
+    "handle": "hva-nasa-slunks",
+    "price": 139.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_5729-Photoroom.png?v=1796268020",
+    "sizes": [
+      "S"
     ]
   },
   "9201675600194": {
