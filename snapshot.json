@@ -412,7 +412,8 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/BE6E1CB7-AA04-4B51-9B1A-54052575780A.jpg?v=1786136839",
     "sizes": [
-      "L"
+      "L",
+      "3XL"
     ]
   },
   "10169014124866": {
@@ -1735,7 +1736,8 @@
     "sizes": [
       "S",
       "M",
-      "L"
+      "L",
+      "3XL"
     ]
   },
   "8982961750338": {
@@ -1755,7 +1757,8 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/5AEEBEAB-BC17-4E1A-B4F6-B325F6B8174C.jpg?v=1784662546",
     "sizes": [
-      "S"
+      "S",
+      "XXL"
     ]
   },
   "8993203749186": {
@@ -1831,16 +1834,6 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/3BC2F86E-9770-41DC-AAF7-9AD17A66EB9D.jpg?v=1784662546",
     "sizes": [
       "M"
-    ]
-  },
-  "8995166748994": {
-    "title": "EARTH DAY V2",
-    "handle": "earth-day-2023",
-    "price": 174.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/BF787684-6F9D-460B-A8B8-0FCA0BB559F2.jpg?v=1786411420",
-    "sizes": [
-      "L"
     ]
   },
   "8996366156098": {
@@ -2121,6 +2114,16 @@
       "L"
     ]
   },
+  "9300773962050": {
+    "title": "ARIZONA BLOSSOMS",
+    "handle": "arizona-blossoms",
+    "price": 249.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/AAA2A9CB-1F23-4F21-BE94-861D003CC1FA.jpg?v=1790817324",
+    "sizes": [
+      "3XL"
+    ]
+  },
   "9319804698946": {
     "title": "KOLLER CLASSIC '24",
     "handle": "koller-classic",
@@ -2362,7 +2365,8 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG-4742_c9dfe560-b751-4c29-89fe-c83c2659d0a3.jpg?v=1786251181",
     "sizes": [
-      "M"
+      "M",
+      "3XL"
     ]
   },
   "9725678879042": {
@@ -2454,7 +2458,8 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/1EA01A50-A7E3-404A-A75B-6E8B0CA41C7E.jpg?v=1774141860",
     "sizes": [
-      "S"
+      "S",
+      "XXL"
     ]
   },
   "9812114080066": {
@@ -2668,6 +2673,16 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/26EC5421-6EEE-47ED-ABFE-F814CF242D61.jpg?v=1785098804",
     "sizes": [
       "S"
+    ]
+  },
+  "9921236336962": {
+    "title": "UCLA FLORALS",
+    "handle": "ucla-florals",
+    "price": 239.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/AAC975EC-EAB0-4265-8FF3-18B247112DE4.jpg?v=1786471493",
+    "sizes": [
+      "XXL"
     ]
   },
   "9921533411650": {
