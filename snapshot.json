@@ -161,6 +161,16 @@
       "M"
     ]
   },
+  "10020111941954": {
+    "title": "KAIMANA '25 WHITE",
+    "handle": "kaimana-white-2025",
+    "price": 149.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_8706-Photoroom.png?v=1797631634",
+    "sizes": [
+      "3XL"
+    ]
+  },
   "10020115349826": {
     "title": "FUDS '25",
     "handle": "earth-day-2025",
@@ -1613,6 +1623,16 @@
       "M"
     ]
   },
+  "8291910222146": {
+    "title": "ARIZONA ELEMENT",
+    "handle": "arizona-element-slunks",
+    "price": 139.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_8719-Photoroom.png?v=1797631702",
+    "sizes": [
+      "3XL"
+    ]
+  },
   "8372500103490": {
     "title": "SAMURAI ORIGINAL WHITE",
     "handle": "v2-samurai-slunks-whiteout",
@@ -1916,6 +1936,16 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/C7B4864A-122E-4264-9ECB-11CC51411F49.jpg?v=1790817324",
     "sizes": [
       "L"
+    ]
+  },
+  "9023305515330": {
+    "title": "PULSE PINK",
+    "handle": "pulse-pink",
+    "price": 129.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_8715-Photoroom.png?v=1797631701",
+    "sizes": [
+      "XL"
     ]
   },
   "9023325143362": {
