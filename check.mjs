@@ -35,8 +35,10 @@ const ALERT = {
   price: true,
 };
 
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { deliver, publish } from "./delivery.mjs";
+import { appendFileSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
+const PENDING = new URL("./pending.json", import.meta.url);
 const NTFY_SERVER = process.env.NTFY_SERVER || "https://ntfy.sh";
 const NTFY_TOPIC = process.env.NTFY_TOPIC;
 
@@ -118,7 +120,7 @@ export function diff(prev, cur) {
 }
 
 // --- format (plain text; product titles start with "#") ---
-const money = (n) => `$${n.toFixed(2)}`;
+const money = (n) => n == null ? "price n/a" : `$${n.toFixed(2)}`;
 
 export function changeCount(d) {
   return d.added.length + d.removed.length + d.restocked.length + d.oos.length + d.priced.length;
@@ -169,29 +171,28 @@ async function notify(text, opts = {}) {
     Click: encodeURI(click),
   };
   if (attach) headers.Attach = encodeURI(attach);
-  const res = await fetch(`${NTFY_SERVER}/${NTFY_TOPIC}`, {
+  await publish(`${NTFY_SERVER}/${NTFY_TOPIC}`, {
     method: "POST",
     headers,
     body: text,
   });
-  if (!res.ok) throw new Error(`ntfy: ${res.status} ${await res.text()}`);
 }
 
 export const sizeLine = (it) =>
   it.sizes?.length ? `Sizes in stock: ${it.sizes.join(", ")}` : "No sizes in stock";
 
 // one notification per product so ntfy renders its photo
-async function notifyProduct(it, kind) {
+function productMessage(it, kind) {
   const meta = {
     new: { label: "New", tags: "new,shopping_cart" },
     restock: { label: "Back in stock", tags: "white_check_mark,shopping_cart" },
   }[kind];
-  await notify(`${it.price == null ? "price n/a" : money(it.price)}\n${sizeLine(it)}`, {
+  return { text: `${money(it.price)}\n${sizeLine(it)}`, options: {
     title: `${meta.label}: ${it.title}`,
     tags: meta.tags,
     click: `${STORE}/products/${it.handle}`,
     attach: it.image || undefined,
-  });
+  }};
 }
 
 // stable JSON so unchanged catalog => identical file => no git commit
@@ -228,40 +229,45 @@ async function main() {
   const count = Object.keys(cur).length;
   console.log(`fetched ${count} products`);
 
-  if (!existsSync(SNAPSHOT)) {
-    writeSnapshot(cur);
-    await notify(`\u{1F440} Watching SlunksMarket — ${count} products baselined.`, {
-      title: "slunks-watch started",
-    });
-    console.log("baseline written");
+  if (!count) throw new Error("Empty catalog, preserving snapshot");
+  if (process.env.GITHUB_ACTIONS && !NTFY_TOPIC) throw new Error("Missing NTFY_TOPIC");
+  const previous = existsSync(PENDING) ? JSON.parse(readFileSync(PENDING, "utf8")) : [];
+  const fresh = existsSync(SNAPSHOT)
+    ? messages(diff(JSON.parse(readFileSync(SNAPSHOT, "utf8")), cur))
+    : [{ text: `Watching SlunksMarket — ${count} products baselined.`, options: { title: "slunks-watch started" } }];
+  console.log(`alerts: ${fresh.length} new, ${previous.length} queued`);
+  if (!NTFY_TOPIC) {
+    for (const msg of fresh) await notify(msg.text, msg.options);
     return;
   }
-
-  const prev = JSON.parse(readFileSync(SNAPSHOT, "utf8"));
-  const d = diff(prev, cur);
-  const total = changeCount(d);
-
-  if (total === 0) {
-    console.log("no changes");
-  } else {
-    console.log(`changes: ${total}`);
-    if (ALERT.new) {
-      for (const it of d.added) {
-        await notifyProduct(it, "new");
-        await sleep(500);
-      }
-    }
-    if (ALERT.restock) {
-      for (const it of d.restocked) {
-        await notifyProduct(it, "restock");
-        await sleep(500);
-      }
-    }
-    // remaining change types (delisted / sold out / price) as one summary
-    const summary = buildMessage({ ...d, added: [], restocked: [] });
-    if (summary) await notify(summary);
-  }
+  const { pending, error } = await deliver([...previous, ...fresh], notify);
   writeSnapshot(cur);
+  writeFileSync(PENDING, JSON.stringify(pending, null, 2) + "\n");
+  if (!error) return;
+
+  console.warn(error.message, pending.length, "queued");
+  if (!process.env.GITHUB_OUTPUT) throw error;
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+    `## ${error.message} — queued for retry\n\n` +
+    pending.map(({ options, text }) =>
+      [options?.title, text, options?.click].filter(Boolean).join("\n")
+        .split(/\r?\n/).map(line => "    " + line).join("\n")
+    ).join("\n\n") + "\n");
+  // Signal GitHub email only for newly blocked alerts, not every retry.
+  if (fresh.length) {
+    const first = pending.slice(-fresh.length)[0];
+    const label = (first.options?.title || first.text).replace(/[^a-zA-Z0-9 #.,:$()-]/g, " ").slice(0, 90);
+    appendFileSync(process.env.GITHUB_OUTPUT, `blocked=${pending.length} queued - ${label}\n`);
+  }
+}
+
+export function messages(d) {
+  const result = [];
+  if (ALERT.new) for (const it of d.added) result.push(productMessage(it, "new"));
+  if (ALERT.restock) for (const it of d.restocked) result.push(productMessage(it, "restock"));
+  const text = buildMessage({ ...d, added: [], restocked: [] });
+  if (text) result.push({ text });
+  return result;
 }
 
 // only run when executed directly, not when imported by tests

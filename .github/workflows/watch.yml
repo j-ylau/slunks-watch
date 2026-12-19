@@ -24,14 +24,19 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
+    outputs:
+      blocked: ${{ steps.catalog.outputs.blocked }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Check catalog
+        id: catalog
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           # manual runs bypass the time window; scheduled runs respect it
@@ -42,8 +47,9 @@ jobs:
         run: |
           git config user.name "slunks-watch[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add snapshot.json
-          git commit -m "snapshot $(date -u +%FT%TZ)" || exit 0
+          git add snapshot.json pending.json
+          git diff --cached --quiet && exit 0
+          git commit -m "snapshot $(date -u +%FT%TZ)"
           # Another run may have pushed between our checkout and now; rebase
           # (keeping our snapshot, which reflects the newest fetch) and retry.
           for attempt in 1 2 3; do
@@ -53,3 +59,16 @@ jobs:
             sleep 2
           done
           git push
+
+
+  backup:
+    needs: watch
+    if: needs.watch.outputs.blocked != ''
+    name: "Delivery delayed — ${{ needs.watch.outputs.blocked }}"
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Notify via GitHub Actions email
+        run: |
+          echo "::error::ntfy unavailable. See the run summary for queued product alerts."
+          exit 1

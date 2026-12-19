@@ -6,8 +6,7 @@ name: failure-alert
 # in this repo — so they are ignored. The 5-minute poll self-heals once
 # GitHub recovers.
 #
-# Pair this with turning off GitHub's own "workflow failed" emails:
-# github.com/settings/notifications -> Actions -> uncheck Email.
+# Keep GitHub failure email enabled as the independent delivery fallback.
 
 on:
   workflow_run:
@@ -37,6 +36,7 @@ jobs:
           fi
           failed=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/jobs" \
             --jq '[.jobs[].steps[] | select(.conclusion=="failure") | .name] | join(", ")')
+          if [ "$failed" = "Notify via GitHub Actions email" ]; then exit 0; fi
           curl -fsS -X POST "https://ntfy.sh/${NTFY_TOPIC}" \
             -H "Title: slunks-watch failed" \
             -H "Priority: high" \
