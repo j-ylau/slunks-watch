@@ -212,8 +212,7 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG_5772-Photoroom.png?v=1796422062",
     "sizes": [
-      "S",
-      "L"
+      "S"
     ]
   },
   "10022507839810": {
@@ -412,16 +411,6 @@
     "sizes": [
       "M",
       "L",
-      "XL"
-    ]
-  },
-  "10168995021122": {
-    "title": "CROWN CITY ROSES",
-    "handle": "crown-city-roses",
-    "price": 169.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/51E847F1-7C80-4937-9938-73462590EB16.jpg?v=1787188411",
-    "sizes": [
       "XL"
     ]
   },
@@ -1998,16 +1987,6 @@
       "M"
     ]
   },
-  "9060733485378": {
-    "title": "MVNU COUGARS",
-    "handle": "mvnu-slunks",
-    "price": 114.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/Screenshot_2026-02-12_130117_65.jpg?v=1770926078",
-    "sizes": [
-      "L"
-    ]
-  },
   "9062644678978": {
     "title": "SAS OHANA CITY",
     "handle": "sas-ohana-slunks",
@@ -2536,16 +2515,6 @@
       "S"
     ]
   },
-  "9815939481922": {
-    "title": "WARWICK WARRIORS",
-    "handle": "warwick-warriors",
-    "price": 114.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/70F79E1C-8377-45B1-8F33-EA970A0DA274.jpg?v=1786491427",
-    "sizes": [
-      "L"
-    ]
-  },
   "9818288161090": {
     "title": "HOT SHOTS NEO PALMS",
     "handle": "hot",
@@ -2634,16 +2603,6 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/8B1F756A-B68D-4A2F-88F4-651AC68552CD.jpg?v=1771966300",
     "sizes": [
       "S"
-    ]
-  },
-  "9861317984578": {
-    "title": "PREVAIL SPECKALED",
-    "handle": "prevail-speckaled",
-    "price": 99.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/FED37058-4944-4590-985B-DDA485C15287.png?v=1786489854",
-    "sizes": [
-      "L"
     ]
   },
   "9869381271874": {
@@ -2737,7 +2696,6 @@
     "sizes": [
       "S",
       "M",
-      "L",
       "XXL",
       "3XL"
     ]
@@ -2749,8 +2707,7 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/IMG-5128_897822c1-8593-4843-b8bf-c25e171cff3b.jpg?v=1788667219",
     "sizes": [
-      "M",
-      "XL"
+      "M"
     ]
   },
   "9955667673410": {
