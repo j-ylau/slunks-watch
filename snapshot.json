@@ -1940,7 +1940,8 @@
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/BF3D6EA0-B790-4EBD-B9F2-273A4922FE19.jpg?v=1784321718",
     "sizes": [
       "S",
-      "M"
+      "M",
+      "L"
     ]
   },
   "9053429465410": {
@@ -2188,6 +2189,7 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/EAD2DE81-AFCB-43F6-B1F0-30EB1E5C50FE.jpg?v=1789593490",
     "sizes": [
+      "S",
       "XL",
       "XXL"
     ]
