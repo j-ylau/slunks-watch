@@ -1234,16 +1234,6 @@
       "M"
     ]
   },
-  "10457024856386": {
-    "title": "TWU X LACO SPARTANS",
-    "handle": "twu-x-laco-spartans",
-    "price": 154.99,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/6722C9B9-4F10-4CCE-A2AE-EF6BAC2DEC9F.jpg?v=1786411421",
-    "sizes": [
-      "S"
-    ]
-  },
   "10470772965698": {
     "title": "BOISE STATE",
     "handle": "boise-state",
@@ -2530,6 +2520,17 @@
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/67562F0E-14AA-415C-9114-025A776967E8.jpg?v=1784157696",
     "sizes": [
+      "L"
+    ]
+  },
+  "9840663200066": {
+    "title": "PULSE GRADIENTS",
+    "handle": "pulse-gradients",
+    "price": 119.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0724/6132/0514/files/45928165-D7BF-490B-91CA-4BECD6CFB1ED.jpg?v=1786411421",
+    "sizes": [
+      "M",
       "L"
     ]
   },
